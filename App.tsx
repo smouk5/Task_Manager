@@ -5,6 +5,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Navigation from './navigation';
 import { TasksProvider } from './store/TasksContext';
 import { colors } from './theme/colors';
+import Background from './components/Background';
+import { StatusBar } from 'expo-status-bar';
 
 const theme = {
   ...MD3LightTheme,
@@ -13,7 +15,7 @@ const theme = {
     primary: colors.primary,
     secondary: colors.secondary,
     surface: '#FFFFFF',
-    background: '#F7F7FA',
+    background: 'transparent', // важно для глобального фона
   },
 };
 
@@ -21,9 +23,12 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <PaperProvider theme={theme}>
-        <TasksProvider>
-          <Navigation />
-        </TasksProvider>
+        <Background>
+          <TasksProvider>
+            <Navigation />
+          </TasksProvider>
+        </Background>
+        <StatusBar style="dark" />
       </PaperProvider>
     </SafeAreaProvider>
   );
